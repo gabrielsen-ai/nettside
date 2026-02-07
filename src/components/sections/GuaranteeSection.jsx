@@ -4,7 +4,7 @@ import ScrollReveal from '../animations/ScrollReveal'
 
 export default function GuaranteeSection() {
   return (
-    <section id="garanti" className="py-20 md:py-24 lg:py-32 bg-surface relative">
+    <section id="garanti" className="py-20 md:py-24 lg:py-32 relative">
       <Container>
         <ScrollReveal variant="blurUp">
           <div className="relative max-w-3xl mx-auto rounded-2xl bg-bg-accent border border-primary/10 p-8 md:p-12 text-center overflow-hidden">

@@ -57,7 +57,7 @@ const galleryItems = [
 
 export default function ProofSection() {
   return (
-    <section id="resultater" className="py-24 md:py-32 lg:py-40 bg-bg relative">
+    <section id="resultater" className="py-24 md:py-32 lg:py-40 relative">
       <Container>
         <SectionHeading
           align="center"

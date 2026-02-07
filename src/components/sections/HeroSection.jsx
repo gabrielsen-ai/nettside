@@ -12,11 +12,6 @@ export default function HeroSection() {
   const textY = interpolate(progress, [0, 0.5], [0, -30])
   const scrollIndicatorOpacity = interpolate(progress, [0, 0.12], [1, 0])
 
-  // Floating orbs parallax
-  const orb1Y = interpolate(progress, [0, 1], [0, -80])
-  const orb2Y = interpolate(progress, [0, 1], [0, -50])
-  const orb3Y = interpolate(progress, [0, 1], [0, -120])
-
   const badges = ['72t levering', 'Fast pris', 'Ingen binding']
 
   return (
@@ -24,43 +19,8 @@ export default function HeroSection() {
       ref={ref}
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-noise"
     >
-      {/* Subtle dot grid background */}
-      <div className="absolute inset-0 bg-grid opacity-50" />
-
-      {/* Radial glow from top */}
-      <div className="absolute inset-0 bg-radial-glow" />
-
-      {/* Animated gradient orbs */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 0.25, scale: 1 }}
-        transition={{ duration: 2, delay: 0.5, ease: easeOutExpo }}
-        className="absolute top-[10%] right-[10%] w-[350px] h-[350px] md:w-[500px] md:h-[500px] rounded-full pointer-events-none blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(37, 99, 235, 0.2), transparent 70%)',
-          transform: `translateY(${orb1Y}px) translateZ(0)`
-        }}
-      />
-      <motion.div
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 0.15, scale: 1 }}
-        transition={{ duration: 2, delay: 0.7, ease: easeOutExpo }}
-        className="absolute bottom-[15%] left-[5%] w-[250px] h-[250px] md:w-[400px] md:h-[400px] rounded-full pointer-events-none blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent 70%)',
-          transform: `translateY(${orb2Y}px) translateZ(0)`
-        }}
-      />
-      <motion.div
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 0.1, scale: 1 }}
-        transition={{ duration: 2, delay: 0.9, ease: easeOutExpo }}
-        className="absolute top-[40%] left-[25%] w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full pointer-events-none blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(37, 99, 235, 0.1), transparent 70%)',
-          transform: `translateY(${orb3Y}px) translateZ(0)`
-        }}
-      />
+      {/* Soft white fade at edges to blend into page (plasma is now global in App.jsx) */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/60 pointer-events-none" />
 
       {/* Main content */}
       <Container className="relative z-10 pt-28 pb-20 md:pt-32 md:pb-24">

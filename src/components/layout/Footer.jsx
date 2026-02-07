@@ -63,7 +63,7 @@ export default function Footer() {
                     gabrielsenai.asker@gmail.com
                   </a>
                 </li>
-                <li className="text-white/50">+47 901 75 220</li>
+                <li className="text-white/50">+47 476 57 744</li>
                 <li className="text-white/50">
                   Basert i Asker og Bærum
                 </li>

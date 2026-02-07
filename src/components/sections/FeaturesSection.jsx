@@ -29,9 +29,7 @@ const features = [
 
 export default function FeaturesSection() {
   return (
-    <section id="du-far" className="py-24 md:py-32 lg:py-40 bg-bg-subtle relative">
-      {/* Subtle grid background */}
-      <div className="absolute inset-0 bg-grid opacity-40" />
+    <section id="du-far" className="py-24 md:py-32 lg:py-40 relative">
 
       <Container className="relative z-10">
         <SectionHeading

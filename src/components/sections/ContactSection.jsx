@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Send, ArrowRight } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { CheckCircle, Building2, HelpCircle, User } from 'lucide-react'
 import Container from '../layout/Container'
 import SectionHeading from '../ui/SectionHeading'
 import ScrollReveal from '../animations/ScrollReveal'
+import Stepper, { Step } from '../ui/Stepper'
 
 const inputClasses = `
   w-full px-4 py-3.5 rounded-xl border border-border-light bg-bg-subtle
@@ -31,27 +32,25 @@ const sidebarSteps = [
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
-    bransje: '',
-    maal: '',
-    eksisterendeNettside: '',
-    levering: '',
-    budsjett: '',
+    bedriftsnavn: '',
+    hvorfor: '',
     navn: '',
     telefon: '',
     epost: ''
   })
+  const [isSubmitted, setIsSubmitted] = useState(false)
 
   const handleChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }))
   }
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
+  const handleSubmit = () => {
     console.log('Kontaktforespørsel:', formData)
+    setIsSubmitted(true)
   }
 
   return (
-    <section id="kontakt" className="py-24 md:py-32 lg:py-40 bg-surface relative overflow-hidden">
+    <section id="kontakt" className="py-24 md:py-32 lg:py-40 relative overflow-hidden">
       <Container>
         <SectionHeading
           align="center"
@@ -62,122 +61,142 @@ export default function ContactSection() {
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           <ScrollReveal variant="fadeUp" className="lg:col-span-2">
-            <form
-              onSubmit={handleSubmit}
-              className="card-elevated rounded-2xl p-6 md:p-8 lg:p-10"
-            >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-                <FormField label="Bransje">
-                  <input
-                    type="text"
-                    required
-                    value={formData.bransje}
-                    onChange={(event) => handleChange('bransje', event.target.value)}
-                    className={inputClasses}
-                    placeholder="F.eks. frisør, rørlegger"
-                  />
-                </FormField>
-                <FormField label="Hovedmål">
-                  <input
-                    type="text"
-                    required
-                    value={formData.maal}
-                    onChange={(event) => handleChange('maal', event.target.value)}
-                    className={inputClasses}
-                    placeholder="Flere henvendelser, bli funnet i søk"
-                  />
-                </FormField>
-              </div>
+            <div className="card-elevated rounded-2xl overflow-hidden">
+              <AnimatePresence mode="wait">
+                {isSubmitted ? (
+                  <motion.div
+                    key="success"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="flex flex-col items-center justify-center py-16 px-8 text-center"
+                  >
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 200, delay: 0.1 }}
+                    >
+                      <CheckCircle size={56} className="text-accent-green mb-4" />
+                    </motion.div>
+                    <h3 className="text-xl font-heading font-bold text-text mb-2">
+                      Takk for henvendelsen!
+                    </h3>
+                    <p className="text-sm text-text-muted max-w-sm">
+                      Vi har mottatt forespørselen din og svarer deg innen 24 timer med et konkret forslag.
+                    </p>
+                  </motion.div>
+                ) : (
+                  <motion.div key="form" exit={{ opacity: 0 }}>
+                    <Stepper
+                      initialStep={1}
+                      onFinalStepCompleted={handleSubmit}
+                      backButtonText="Tilbake"
+                      nextButtonText="Neste"
+                      disableStepIndicators={false}
+                      stepLabels={['Bedrift', 'Hvorfor', 'Kontakt']}
+                    >
+                      {/* Step 1: Bedriftsnavn */}
+                      <Step>
+                        <div className="space-y-1.5 mb-5">
+                          <div className="flex items-center gap-2 text-primary">
+                            <Building2 size={18} />
+                            <h3 className="font-heading font-semibold text-base text-text">
+                              Hva heter bedriften?
+                            </h3>
+                          </div>
+                          <p className="text-sm text-text-muted/70">
+                            Vi tilpasser forslaget til din bransje.
+                          </p>
+                        </div>
+                        <div className="space-y-4">
+                          <FormField label="Bedriftsnavn">
+                            <input
+                              type="text"
+                              value={formData.bedriftsnavn}
+                              onChange={(e) => handleChange('bedriftsnavn', e.target.value)}
+                              className={inputClasses}
+                              placeholder="F.eks. Hansen Rørlegger AS"
+                            />
+                          </FormField>
+                        </div>
+                      </Step>
 
-              <div className="mt-4 md:mt-5">
-                <FormField label="Nåværende nettside (om du har)">
-                  <input
-                    type="url"
-                    value={formData.eksisterendeNettside}
-                    onChange={(event) => handleChange('eksisterendeNettside', event.target.value)}
-                    className={inputClasses}
-                    placeholder="https://"
-                  />
-                </FormField>
-              </div>
+                      {/* Step 2: Hvorfor */}
+                      <Step>
+                        <div className="space-y-1.5 mb-5">
+                          <div className="flex items-center gap-2 text-primary">
+                            <HelpCircle size={18} />
+                            <h3 className="font-heading font-semibold text-base text-text">
+                              Hvorfor trenger du ny nettside?
+                            </h3>
+                          </div>
+                          <p className="text-sm text-text-muted/70">
+                            Hjelper oss å forstå hva som er viktigst for deg.
+                          </p>
+                        </div>
+                        <div className="space-y-4">
+                          <FormField label="Fortell kort">
+                            <textarea
+                              value={formData.hvorfor}
+                              onChange={(e) => handleChange('hvorfor', e.target.value)}
+                              className={`${inputClasses} resize-none`}
+                              rows={4}
+                              placeholder="F.eks. vil ha flere kunder, trenger moderne design, bli synlig på Google..."
+                            />
+                          </FormField>
+                        </div>
+                      </Step>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mt-4 md:mt-5">
-                <FormField label="Ønsket levering">
-                  <input
-                    type="text"
-                    required
-                    value={formData.levering}
-                    onChange={(event) => handleChange('levering', event.target.value)}
-                    className={inputClasses}
-                    placeholder="F.eks. innen 2 uker"
-                  />
-                </FormField>
-                <FormField label="Budsjett">
-                  <input
-                    type="text"
-                    required
-                    value={formData.budsjett}
-                    onChange={(event) => handleChange('budsjett', event.target.value)}
-                    className={inputClasses}
-                    placeholder="F.eks. 5 000–15 000"
-                  />
-                </FormField>
-              </div>
-
-              {/* Divider */}
-              <div className="h-px bg-border-light my-6" />
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-                <FormField label="Navn">
-                  <input
-                    type="text"
-                    required
-                    value={formData.navn}
-                    onChange={(event) => handleChange('navn', event.target.value)}
-                    className={inputClasses}
-                    placeholder="Ditt navn"
-                  />
-                </FormField>
-                <FormField label="Telefon">
-                  <input
-                    type="tel"
-                    required
-                    value={formData.telefon}
-                    onChange={(event) => handleChange('telefon', event.target.value)}
-                    className={inputClasses}
-                    placeholder="+47 XXX XX XXX"
-                  />
-                </FormField>
-              </div>
-
-              <div className="mt-4 md:mt-5">
-                <FormField label="E-post">
-                  <input
-                    type="email"
-                    required
-                    value={formData.epost}
-                    onChange={(event) => handleChange('epost', event.target.value)}
-                    className={inputClasses}
-                    placeholder="din@epost.no"
-                  />
-                </FormField>
-              </div>
-
-              <p className="mt-5 text-xs text-text-muted/60">
-                Ingen spam. Ingen forpliktelser.
-              </p>
-
-              <motion.button
-                type="submit"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full mt-6 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-all duration-300 flex items-center justify-center gap-2.5 glow text-sm"
-              >
-                <Send size={16} />
-                Send og få svar innen 24 timer
-                <ArrowRight size={16} />
-              </motion.button>
-            </form>
+                      {/* Step 3: Kontaktinfo */}
+                      <Step>
+                        <div className="space-y-1.5 mb-5">
+                          <div className="flex items-center gap-2 text-primary">
+                            <User size={18} />
+                            <h3 className="font-heading font-semibold text-base text-text">
+                              Dine kontaktopplysninger
+                            </h3>
+                          </div>
+                          <p className="text-sm text-text-muted/70">
+                            Slik at vi kan sende deg forslaget vårt.
+                          </p>
+                        </div>
+                        <div className="space-y-4">
+                          <FormField label="Navn">
+                            <input
+                              type="text"
+                              value={formData.navn}
+                              onChange={(e) => handleChange('navn', e.target.value)}
+                              className={inputClasses}
+                              placeholder="Ditt fulle navn"
+                            />
+                          </FormField>
+                          <FormField label="Telefon">
+                            <input
+                              type="tel"
+                              value={formData.telefon}
+                              onChange={(e) => handleChange('telefon', e.target.value)}
+                              className={inputClasses}
+                              placeholder="+47 XXX XX XXX"
+                            />
+                          </FormField>
+                          <FormField label="E-post">
+                            <input
+                              type="email"
+                              value={formData.epost}
+                              onChange={(e) => handleChange('epost', e.target.value)}
+                              className={inputClasses}
+                              placeholder="din@epost.no"
+                            />
+                          </FormField>
+                        </div>
+                        <p className="mt-4 text-xs text-text-muted/60">
+                          Ingen spam. Ingen forpliktelser.
+                        </p>
+                      </Step>
+                    </Stepper>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </ScrollReveal>
 
           <ScrollReveal variant="fadeUp" delay={0.1}>

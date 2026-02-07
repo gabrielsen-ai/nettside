@@ -31,7 +31,7 @@ export default function HowItWorksSection() {
     <section
       ref={ref}
       id="hvordan"
-      className="py-24 md:py-32 lg:py-40 bg-surface relative overflow-hidden"
+      className="py-24 md:py-32 lg:py-40 relative overflow-hidden"
     >
       <Container>
         <SectionHeading
@@ -97,7 +97,7 @@ export default function HowItWorksSection() {
             <ScrollReveal variant="slideLeft" delay={0.2}>
               <div className="relative rounded-2xl overflow-hidden shadow-lg ring-1 ring-black/[0.04]">
                 <img
-                  src="/images/team/gruppe.jpg"
+                  src="/images/team/begge.jpg"
                   alt="Nikolai og Mathias jobber sammen"
                   className="w-full h-auto object-cover"
                 />

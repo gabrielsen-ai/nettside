@@ -31,7 +31,7 @@ const faqs = [
 
 export default function FaqSection() {
   return (
-    <section id="faq" className="py-24 md:py-32 lg:py-40 bg-bg relative">
+    <section id="faq" className="py-24 md:py-32 lg:py-40 relative">
       <Container>
         <SectionHeading
           align="center"

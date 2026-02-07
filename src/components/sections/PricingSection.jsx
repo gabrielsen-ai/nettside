@@ -61,9 +61,7 @@ const packages = [
 
 export default function PricingSection() {
   return (
-    <section id="priser" className="py-24 md:py-32 lg:py-40 bg-bg-subtle relative overflow-hidden">
-      {/* Subtle grid */}
-      <div className="absolute inset-0 bg-grid opacity-30" />
+    <section id="priser" className="py-24 md:py-32 lg:py-40 relative overflow-hidden">
 
       <Container className="relative z-10">
         <SectionHeading
