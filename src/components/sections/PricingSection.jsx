@@ -1,314 +1,182 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Check, Send } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Check, ArrowRight } from 'lucide-react'
 import Container from '../layout/Container'
 import SectionHeading from '../ui/SectionHeading'
 import ScrollReveal from '../animations/ScrollReveal'
-import { easeOutExpo } from '../../utils/animations'
 
 const packages = [
   {
-    id: 'forstegang',
-    name: 'Førstegang',
-    price: '500',
-    badge: 'Prøv en måned',
-    description: 'Perfekt for å teste hvordan en nettside fungerer for din bedrift.',
+    id: 'basis',
+    name: 'Basis',
+    oneTime: '3 000',
+    monthly: '500',
+    badge: 'Lav terskel',
+    description: 'Kom raskt i gang med en side som samler henvendelser.',
     features: [
-      'Responsiv nettside',
-      '1 måneds hosting',
-      'Enkel kontaktside',
-      'Mobiltilpasset'
+      '1 side',
+      'Mobiltilpasset og rask',
+      'Kontaktskjema',
+      'Blir funnet i søk (grunnpakke)',
+      '1 revisjonsrunde'
     ],
-    cta: 'Prøv nå',
+    cta: 'Velg Basis',
     highlighted: false
   },
   {
-    id: 'profesjonell',
-    name: 'Profesjonell',
-    price: '3 000',
+    id: 'vekst',
+    name: 'Vekst',
+    oneTime: '8 000',
+    monthly: '700',
     badge: 'Mest populær',
-    description: 'En fast nettside som kan stå ut bedriftens levetid.',
+    description: 'For lokale bedrifter som vil bli valgt oftere i sitt område.',
     features: [
-      'Alt i Førstegang',
-      'SEO-optimalisert',
-      'Flere sider',
-      'Google My Business',
-      'Livstids hosting',
+      'Opptil 5 sider',
+      'Synlig når folk søker lokalt',
+      'Vi setter opp firmaprofilen så du vises i kartet',
+      '2 revisjonsrunder',
       'Prioritert support'
     ],
-    cta: 'Velg Profesjonell',
+    cta: 'Velg Vekst',
     highlighted: true
+  },
+  {
+    id: 'totalt',
+    name: 'Totalt',
+    oneTime: '15 000',
+    monthly: '1 000',
+    badge: 'Premium',
+    description: 'Maksimal synlighet og flere henvendelser med løpende forbedring.',
+    features: [
+      '8–12 sider',
+      'Hjelp med tekst som selger',
+      'Oppsett som gjør det lett å ta kontakt',
+      'Vi måler hvor mange som ringer og sender skjema',
+      '4 revisjoner',
+      'Kvartalsvis forbedring'
+    ],
+    cta: 'Velg Totalt',
+    highlighted: false
   }
 ]
 
 export default function PricingSection() {
-  const [selectedPackage, setSelectedPackage] = useState('')
-  const [formData, setFormData] = useState({
-    bedrift: '',
-    kontaktperson: '',
-    telefon: '',
-    epost: '',
-    beskrivelse: ''
-  })
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [showForm, setShowForm] = useState(false)
-
-  const handleSelectPackage = (pkgId) => {
-    setSelectedPackage(pkgId)
-    setShowForm(true)
-    setTimeout(() => {
-      document.getElementById('bestillingsskjema')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, 100)
-  }
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    console.log('Bestilling:', { pakke: selectedPackage, ...formData })
-    setIsSubmitted(true)
-  }
-
-  const handleInputChange = (field, value) => {
-    setFormData(prev => ({ ...prev, [field]: value }))
-  }
-
   return (
-    <section id="priser" className="py-24 md:py-32 lg:py-40 bg-surface relative overflow-hidden">
-      <Container>
+    <section id="priser" className="py-24 md:py-32 lg:py-40 bg-bg-subtle relative overflow-hidden">
+      {/* Subtle grid */}
+      <div className="absolute inset-0 bg-grid opacity-30" />
+
+      <Container className="relative z-10">
         <SectionHeading
           align="center"
-          subtitle="Enkle priser uten skjulte kostnader. Velg den pakken som passer deg."
+          subtitle="Tre nivåer med tydelig verdi og fast pris."
         >
-          Velg din pakke
+          Priser som gir mening
         </SectionHeading>
 
         {/* Pricing Cards */}
-        <div className="max-w-4xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {packages.map((pkg, index) => (
-            <ScrollReveal key={pkg.id} variant="scaleUp" delay={index * 0.15}>
+            <ScrollReveal key={pkg.id} variant="blurUp" delay={index * 0.1}>
               <motion.div
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.3 }}
-                className={`relative rounded-2xl p-8 h-full flex flex-col ${
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className={`relative rounded-2xl p-6 md:p-8 h-full flex flex-col transition-shadow duration-500 ${
                   pkg.highlighted
-                    ? 'bg-white border-2 border-primary glow-strong'
-                    : 'glass border border-border'
+                    ? 'bg-white border border-primary/20 shadow-[0_0_0_1px_rgba(37,99,235,0.08),0_4px_32px_rgba(37,99,235,0.1),0_1px_4px_rgba(15,23,42,0.04)]'
+                    : 'bg-white border border-border-light shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)]'
                 }`}
               >
+                {/* Highlighted gradient top border */}
+                {pkg.highlighted && (
+                  <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
+                )}
+
                 {/* Badge */}
                 <span
                   className={`inline-block self-start px-3 py-1 rounded-full text-xs font-semibold mb-6 ${
                     pkg.highlighted
                       ? 'bg-primary text-white'
-                      : 'bg-primary-light text-primary'
+                      : 'bg-bg-accent text-primary'
                   }`}
                 >
                   {pkg.badge}
                 </span>
 
+                {/* Package name */}
+                <h3 className="text-lg font-heading font-semibold text-text mb-4">
+                  {pkg.name}
+                </h3>
+
                 {/* Price */}
                 <div className="mb-4">
-                  <span className="text-4xl md:text-5xl font-heading font-bold text-text">
-                    {pkg.price}
-                  </span>
-                  <span className="text-text-muted ml-2">kr</span>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl md:text-4xl font-heading font-bold text-text tabular-nums">
+                      {pkg.oneTime}
+                    </span>
+                    <span className="text-sm text-text-muted">kr engangs</span>
+                  </div>
+                  <p className="text-sm text-text-muted mt-1.5">
+                    + {pkg.monthly} kr/mnd drift og vedlikehold
+                  </p>
                 </div>
 
                 {/* Description */}
-                <p className="text-text-muted mb-8">{pkg.description}</p>
+                <p className="text-sm text-text-muted mb-6 leading-relaxed">{pkg.description}</p>
+
+                {/* Divider */}
+                <div className="h-px bg-border-light mb-6" />
 
                 {/* Features */}
                 <ul className="space-y-3 mb-8 flex-1">
                   {pkg.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3">
-                      <Check size={18} className="text-accent-green mt-0.5 flex-shrink-0" />
-                      <span className="text-text text-sm">{feature}</span>
+                      <div className="w-5 h-5 rounded-full bg-accent-green/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <Check size={12} className="text-accent-green" strokeWidth={2.5} />
+                      </div>
+                      <span className="text-text text-sm leading-relaxed">{feature}</span>
                     </li>
                   ))}
                 </ul>
 
                 {/* CTA Button */}
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
+                <motion.a
+                  whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => handleSelectPackage(pkg.id)}
-                  className={`w-full py-3.5 rounded-xl font-semibold transition-colors duration-300 ${
+                  href="#kontakt"
+                  className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 inline-flex items-center justify-center gap-2 ${
                     pkg.highlighted
-                      ? 'bg-primary text-white hover:bg-primary-dark'
-                      : 'bg-bg text-text hover:bg-primary hover:text-white'
+                      ? 'bg-primary text-white hover:bg-primary-dark shadow-sm hover:shadow-md'
+                      : 'bg-bg-subtle text-text hover:bg-primary hover:text-white border border-border-light hover:border-primary'
                   }`}
                 >
                   {pkg.cta}
-                </motion.button>
+                  <ArrowRight size={15} />
+                </motion.a>
               </motion.div>
             </ScrollReveal>
           ))}
         </div>
 
-        {/* Order Form */}
-        <AnimatePresence>
-          {showForm && (
-            <motion.div
-              id="bestillingsskjema"
-              initial={{ opacity: 0, y: 30, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: 'auto' }}
-              exit={{ opacity: 0, y: 30, height: 0 }}
-              transition={{ duration: 0.5, ease: easeOutExpo }}
-              className="max-w-2xl mx-auto mt-16"
-            >
-              <AnimatePresence mode="wait">
-                {isSubmitted ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, ease: easeOutExpo }}
-                    className="text-center py-12"
-                  >
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-                      className="w-16 h-16 mx-auto mb-6 rounded-full bg-accent-green/10 flex items-center justify-center"
-                    >
-                      <Check size={32} className="text-accent-green" />
-                    </motion.div>
-                    <h3 className="text-2xl font-heading font-bold text-text mb-3">
-                      Takk for bestillingen!
-                    </h3>
-                    <p className="text-text-muted">
-                      Vi tar kontakt med deg innen 24 timer for å komme i gang.
-                    </p>
-                  </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onSubmit={handleSubmit}
-                    className="glass rounded-2xl p-8 md:p-10"
-                  >
-                    <h3 className="text-xl font-heading font-semibold text-text mb-2">
-                      Bestill nettside
-                    </h3>
-                    <p className="text-text-muted text-sm mb-8">
-                      Fyll ut skjemaet, så tar vi kontakt.
-                    </p>
+        {/* Info boxes */}
+        <div className="max-w-4xl mx-auto mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <ScrollReveal variant="fadeUp" delay={0.1}>
+            <div className="card-elevated rounded-2xl p-6">
+              <p className="text-xs uppercase tracking-widest text-text-muted/60 font-medium">Pris-anker</p>
+              <p className="mt-3 text-sm text-text leading-relaxed">
+                Byråprosjekter starter ofte langt høyere. Her får du fast pris og rask levering.
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal variant="fadeUp" delay={0.15}>
+            <div className="card-elevated rounded-2xl p-6">
+              <p className="text-xs uppercase tracking-widest text-text-muted/60 font-medium">Kostnaden ved å stå uten</p>
+              <p className="mt-3 text-sm text-text leading-relaxed">
+                Tapte henvendelser hver måned. En nettside som gir kontakt betaler seg raskt.
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
 
-                    {/* Package selector */}
-                    <div className="mb-6">
-                      <label className="block text-sm font-medium text-text mb-2">Pakke</label>
-                      <div className="flex gap-3">
-                        {packages.map((pkg) => (
-                          <button
-                            key={pkg.id}
-                            type="button"
-                            onClick={() => setSelectedPackage(pkg.id)}
-                            className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all duration-300 ${
-                              selectedPackage === pkg.id
-                                ? 'bg-primary text-white'
-                                : 'bg-bg text-text-muted hover:bg-primary-light hover:text-primary'
-                            }`}
-                          >
-                            {pkg.name} ({pkg.price} kr)
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Form fields */}
-                    <div className="space-y-5">
-                      <div>
-                        <label htmlFor="bedrift" className="block text-sm font-medium text-text mb-1.5">
-                          Bedriftsnavn
-                        </label>
-                        <input
-                          id="bedrift"
-                          type="text"
-                          required
-                          value={formData.bedrift}
-                          onChange={(e) => handleInputChange('bedrift', e.target.value)}
-                          className="w-full px-4 py-3 rounded-lg border border-border bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-text"
-                          placeholder="Ditt firmanavn"
-                        />
-                      </div>
-
-                      <div>
-                        <label htmlFor="kontaktperson" className="block text-sm font-medium text-text mb-1.5">
-                          Kontaktperson
-                        </label>
-                        <input
-                          id="kontaktperson"
-                          type="text"
-                          required
-                          value={formData.kontaktperson}
-                          onChange={(e) => handleInputChange('kontaktperson', e.target.value)}
-                          className="w-full px-4 py-3 rounded-lg border border-border bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-text"
-                          placeholder="Ditt navn"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                          <label htmlFor="telefon" className="block text-sm font-medium text-text mb-1.5">
-                            Telefon
-                          </label>
-                          <input
-                            id="telefon"
-                            type="tel"
-                            required
-                            value={formData.telefon}
-                            onChange={(e) => handleInputChange('telefon', e.target.value)}
-                            className="w-full px-4 py-3 rounded-lg border border-border bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-text"
-                            placeholder="+47 XXX XX XXX"
-                          />
-                        </div>
-                        <div>
-                          <label htmlFor="epost" className="block text-sm font-medium text-text mb-1.5">
-                            E-post
-                          </label>
-                          <input
-                            id="epost"
-                            type="email"
-                            required
-                            value={formData.epost}
-                            onChange={(e) => handleInputChange('epost', e.target.value)}
-                            className="w-full px-4 py-3 rounded-lg border border-border bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-text"
-                            placeholder="din@epost.no"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label htmlFor="beskrivelse" className="block text-sm font-medium text-text mb-1.5">
-                          Kort om bedriften
-                        </label>
-                        <textarea
-                          id="beskrivelse"
-                          rows={3}
-                          value={formData.beskrivelse}
-                          onChange={(e) => handleInputChange('beskrivelse', e.target.value)}
-                          className="w-full px-4 py-3 rounded-lg border border-border bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-text resize-none"
-                          placeholder="Hva driver bedriften med? Hva ønsker du på nettsiden?"
-                        />
-                      </div>
-                    </div>
-
-                    <motion.button
-                      type="submit"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="w-full mt-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-colors flex items-center justify-center gap-2 glow"
-                    >
-                      <Send size={18} />
-                      Bestill nå
-                    </motion.button>
-                  </motion.form>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </Container>
     </section>
   )

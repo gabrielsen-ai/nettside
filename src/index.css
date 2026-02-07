@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors - Modern tech look */
-  --color-bg: #F8FAFC;
+  /* Colors - Premium white base */
+  --color-bg: #FFFFFF;
+  --color-bg-subtle: #F8FAFC;
+  --color-bg-accent: #F0F4FF;
   --color-bg-dark: #0F172A;
   --color-text: #0F172A;
   --color-text-muted: #64748B;
@@ -13,6 +15,7 @@
   --color-accent-green: #10B981;
   --color-surface: #FFFFFF;
   --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
 
   /* Fonts */
   --font-heading: 'Space Grotesk', sans-serif;
@@ -22,9 +25,14 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Base styles */
+/* ============================================
+   Base Styles
+   ============================================ */
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  overscroll-behavior: none;
 }
 
 body {
@@ -35,40 +43,46 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Fluid typography */
+/* ============================================
+   Fluid Typography
+   ============================================ */
+
 .text-hero {
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 .text-section {
   font-size: clamp(1.75rem, 4vw, 3rem);
   line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .text-body-lg {
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
   line-height: 1.7;
 }
 
-/* Selection styling */
+/* ============================================
+   Selection & Focus
+   ============================================ */
+
 ::selection {
   background-color: var(--color-primary);
   color: white;
 }
 
-/* Focus styles */
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;
+  border-radius: 4px;
 }
 
-/* Smooth scroll anchor offset */
-html {
-  scroll-padding-top: 100px;
-}
+/* ============================================
+   Scrollbar
+   ============================================ */
 
-/* Hide scrollbar but keep functionality */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -78,15 +92,49 @@ html {
   display: none;
 }
 
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
+
 /* ============================================
-   Glassmorphism & Effects
+   Card & Glass Effects
    ============================================ */
 
 .glass {
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--color-border-light);
+}
+
+.card-elevated {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.card-elevated:hover {
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.04),
+    0 8px 32px rgba(15, 23, 42, 0.08);
 }
 
 .gradient-text {
@@ -97,37 +145,74 @@ html {
 }
 
 .glow {
-  box-shadow: 0 0 20px rgba(37, 99, 235, 0.15), 0 0 60px rgba(37, 99, 235, 0.05);
+  box-shadow:
+    0 0 20px rgba(37, 99, 235, 0.12),
+    0 0 60px rgba(37, 99, 235, 0.04),
+    0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 .glow-strong {
-  box-shadow: 0 0 30px rgba(37, 99, 235, 0.25), 0 0 80px rgba(37, 99, 235, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 235, 0.1),
+    0 0 30px rgba(37, 99, 235, 0.15),
+    0 0 80px rgba(37, 99, 235, 0.06);
 }
 
 /* ============================================
-   Scroll Experience Enhancements
+   Background Textures (Tech Premium)
    ============================================ */
 
-/* Prevent overscroll bounce on iOS */
-html {
-  overscroll-behavior: none;
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* GPU-acceleration for parallax elements */
+.bg-noise {
+  position: relative;
+}
+
+.bg-noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-radial-glow {
+  background-image: radial-gradient(
+    ellipse 60% 40% at 50% 0%,
+    rgba(37, 99, 235, 0.05) 0%,
+    transparent 70%
+  );
+}
+
+/* ============================================
+   GPU Acceleration
+   ============================================ */
+
 .parallax-layer {
   will-change: transform;
   transform: translateZ(0);
   backface-visibility: hidden;
 }
 
-/* Soft section transitions */
+/* ============================================
+   Section Fades
+   ============================================ */
+
 .section-fade-top::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 15vh;
+  height: 12vh;
   background: linear-gradient(to bottom, var(--color-bg), transparent);
   pointer-events: none;
   z-index: 1;
@@ -139,34 +224,16 @@ html {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 15vh;
+  height: 12vh;
   background: linear-gradient(to top, var(--color-bg), transparent);
   pointer-events: none;
   z-index: 1;
 }
 
-/* Custom scrollbar for desktop */
-@media (min-width: 768px) {
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
+/* ============================================
+   Reduced Motion
+   ============================================ */
 
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-primary);
-    opacity: 0.3;
-    border-radius: 3px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-primary-dark);
-  }
-}
-
-/* Respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

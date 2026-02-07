@@ -1,17 +1,26 @@
 import { motion } from 'framer-motion'
-import { buttonHover, buttonTap } from '../../utils/animations'
 
 const variants = {
-  primary: 'bg-primary text-white hover:bg-primary-dark',
-  secondary: 'bg-transparent text-text border border-border hover:bg-primary hover:text-white hover:border-primary',
-  accent: 'bg-accent text-white hover:bg-accent/90',
-  text: 'bg-transparent text-primary hover:text-primary-dark underline underline-offset-4'
+  primary: 'bg-primary text-white hover:bg-primary-dark shadow-sm hover:shadow-md',
+  secondary: 'bg-transparent text-text border border-border hover:border-primary hover:text-primary',
+  ghost: 'bg-transparent text-text-muted hover:text-primary hover:bg-primary/5',
+  accent: 'bg-accent text-white hover:bg-accent/90 shadow-sm',
 }
 
 const sizes = {
-  small: 'px-4 py-2 text-sm',
-  default: 'px-6 py-3 text-base',
-  large: 'px-8 py-4 text-lg'
+  small: 'px-4 py-2 text-sm gap-2',
+  default: 'px-6 py-3 text-sm gap-2',
+  large: 'px-8 py-4 text-base gap-2.5',
+}
+
+const hoverAnimation = {
+  y: -2,
+  transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] }
+}
+
+const tapAnimation = {
+  y: 0,
+  scale: 0.98,
 }
 
 export default function Button({
@@ -22,26 +31,28 @@ export default function Button({
   type = 'button',
   className = '',
   onClick,
-  disabled = false
+  disabled = false,
+  glow = false,
 }) {
-  const baseClasses = `
-    inline-flex items-center justify-center
-    font-medium tracking-wide rounded-lg
-    transition-colors duration-300
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
-    disabled:opacity-50 disabled:cursor-not-allowed
-    ${variants[variant]}
-    ${sizes[size]}
-    ${className}
-  `
+  const baseClasses = [
+    'inline-flex items-center justify-center',
+    'font-semibold rounded-xl',
+    'transition-all duration-300',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
+    'disabled:opacity-50 disabled:cursor-not-allowed',
+    variants[variant] || variants.primary,
+    sizes[size] || sizes.default,
+    glow ? 'glow' : '',
+    className,
+  ].filter(Boolean).join(' ')
 
   if (href) {
     return (
       <motion.a
         href={href}
         className={baseClasses}
-        whileHover={!disabled ? buttonHover : undefined}
-        whileTap={!disabled ? buttonTap : undefined}
+        whileHover={!disabled ? hoverAnimation : undefined}
+        whileTap={!disabled ? tapAnimation : undefined}
       >
         {children}
       </motion.a>
@@ -54,8 +65,8 @@ export default function Button({
       onClick={onClick}
       disabled={disabled}
       className={baseClasses}
-      whileHover={!disabled ? buttonHover : undefined}
-      whileTap={!disabled ? buttonTap : undefined}
+      whileHover={!disabled ? hoverAnimation : undefined}
+      whileTap={!disabled ? tapAnimation : undefined}
     >
       {children}
     </motion.button>
