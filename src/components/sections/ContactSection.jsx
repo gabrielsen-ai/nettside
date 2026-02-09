@@ -78,6 +78,8 @@ export default function ContactSection() {
     setSubmitError(null)
 
     try {
+      if (!supabase) throw new Error('Kontaktskjemaet er midlertidig utilgjengelig.')
+
       const { error } = await supabase
         .from('contact_submissions')
         .insert({
