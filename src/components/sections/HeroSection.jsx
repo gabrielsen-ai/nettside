@@ -10,18 +10,12 @@ export default function HeroSection() {
   const { ref, progress } = useScrollProgress({ smooth: 0.08 })
 
   const textY = interpolate(progress, [0, 0.5], [0, -30])
-  const scrollIndicatorOpacity = interpolate(progress, [0, 0.12], [1, 0])
-
-  const badges = ['72t levering', 'Fast pris', 'Ingen binding']
 
   return (
     <section
       ref={ref}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-noise"
+      className="relative min-h-screen flex items-center justify-center"
     >
-      {/* Soft white fade at edges to blend into page (plasma is now global in App.jsx) */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/60 pointer-events-none" />
-
       {/* Main content */}
       <Container className="relative z-10 pt-28 pb-20 md:pt-32 md:pb-24">
         <div
@@ -73,49 +67,9 @@ export default function HeroSection() {
             </Button>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.2, ease: easeOutExpo }}
-            className="mt-10 md:mt-12 flex flex-wrap items-center justify-center gap-2"
-          >
-            {badges.map((badge, i) => (
-              <motion.span
-                key={badge}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 1.2 + i * 0.08, ease: easeOutExpo }}
-                className="px-3.5 py-1.5 rounded-full border border-border-light bg-white/80 text-xs font-medium text-text-muted tracking-wide"
-              >
-                {badge}
-              </motion.span>
-            ))}
-          </motion.div>
         </div>
       </Container>
 
-      {/* Scroll indicator - minimal animated line */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1.5, ease: easeOutExpo }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        style={{ opacity: scrollIndicatorOpacity }}
-      >
-        <a
-          href="#du-far"
-          className="flex flex-col items-center gap-0 text-text-muted/40 hover:text-primary/60 transition-colors"
-          aria-label="Scroll ned"
-        >
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-5 h-8 rounded-full border border-current flex items-start justify-center pt-1.5"
-          >
-            <div className="w-0.5 h-1.5 rounded-full bg-current" />
-          </motion.div>
-        </a>
-      </motion.div>
     </section>
   )
 }

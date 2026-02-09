@@ -41,8 +41,8 @@ export default function HowItWorksSection() {
           Hvordan det fungerer
         </SectionHeading>
 
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="max-w-2xl mx-auto">
+          <div>
             {/* Timeline */}
             <div className="relative">
               {/* Vertical timeline line - background */}
@@ -93,17 +93,6 @@ export default function HowItWorksSection() {
               </div>
             </div>
 
-            {/* Image */}
-            <ScrollReveal variant="slideLeft" delay={0.2}>
-              <div className="relative rounded-2xl overflow-hidden shadow-lg ring-1 ring-black/[0.04]">
-                <img
-                  src="/images/team/begge.jpg"
-                  alt="Nikolai og Mathias jobber sammen"
-                  className="w-full h-auto object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-              </div>
-            </ScrollReveal>
           </div>
         </div>
       </Container>

@@ -49,9 +49,11 @@ export default function Navigation() {
               href="#"
               className="hover:opacity-80 transition-opacity"
             >
-              <span className="text-lg md:text-xl font-heading font-bold gradient-text">
-                Gabrielsen AI
-              </span>
+              <img
+                src="/GAI.png"
+                alt="Gabrielsen AI"
+                className="h-8 md:h-10 w-auto"
+              />
             </a>
 
             {/* Desktop Navigation */}

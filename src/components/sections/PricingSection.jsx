@@ -155,25 +155,6 @@ export default function PricingSection() {
           ))}
         </div>
 
-        {/* Info boxes */}
-        <div className="max-w-4xl mx-auto mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <ScrollReveal variant="fadeUp" delay={0.1}>
-            <div className="card-elevated rounded-2xl p-6">
-              <p className="text-xs uppercase tracking-widest text-text-muted/60 font-medium">Pris-anker</p>
-              <p className="mt-3 text-sm text-text leading-relaxed">
-                Byråprosjekter starter ofte langt høyere. Her får du fast pris og rask levering.
-              </p>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal variant="fadeUp" delay={0.15}>
-            <div className="card-elevated rounded-2xl p-6">
-              <p className="text-xs uppercase tracking-widest text-text-muted/60 font-medium">Kostnaden ved å stå uten</p>
-              <p className="mt-3 text-sm text-text leading-relaxed">
-                Tapte henvendelser hver måned. En nettside som gir kontakt betaler seg raskt.
-              </p>
-            </div>
-          </ScrollReveal>
-        </div>
 
       </Container>
     </section>
