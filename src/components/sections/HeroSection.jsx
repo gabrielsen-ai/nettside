@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import Container from '../layout/Container'
 import AnimatedText from '../ui/AnimatedText'
-import Button from '../ui/Button'
+import RotatingText from '../animations/RotatingText'
 import { easeOutExpo, interpolate } from '../../utils/animations'
 import useScrollProgress from '../../hooks/useScrollProgress'
 
@@ -19,53 +18,38 @@ export default function HeroSection() {
       {/* Main content */}
       <Container className="relative z-10 pt-28 pb-20 md:pt-32 md:pb-24">
         <div
-          className="max-w-3xl mx-auto text-center"
+          className="max-w-4xl mx-auto text-center"
           style={{ transform: `translateY(${textY}px) translateZ(0)` }}
         >
-          {/* Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: easeOutExpo }}
-            className="mb-6 md:mb-8"
-          >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/[0.06] text-primary text-xs font-semibold uppercase tracking-widest">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Nettsider for lokale bedrifter
-            </span>
-          </motion.div>
-
           <AnimatedText
-            text="Få en nettside som gir deg flere kunder – på 72 timer."
+            text="Gabrielsen AI"
             as="h1"
             className="text-hero font-heading font-bold text-text"
             delay={0.2}
           />
 
-          <motion.p
-            initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, delay: 0.7, ease: easeOutExpo }}
-            className="mt-6 md:mt-8 text-body-lg text-text-muted max-w-xl mx-auto"
-          >
-            For lokale bedrifter som vil se seriøse ut, komme opp når folk søker
-            etter bransjen deres og få flere kunder – uten å bruke tid på tekniske ting.
-          </motion.p>
-
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.9, ease: easeOutExpo }}
-            className="mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
+            transition={{ duration: 0.6, delay: 0.7, ease: easeOutExpo }}
+            className="mt-10 md:mt-14 flex justify-center"
           >
-            <Button href="#kontakt" size="large" glow>
-              Få gratis vurdering
-              <ArrowRight size={18} />
-            </Button>
-            <Button href="#hvordan" variant="secondary" size="large">
-              Slik fungerer det
-            </Button>
+            <RotatingText
+              texts={[
+                'Flere kunder',
+                'Synlighet i Google',
+                'Rask mobilside',
+                'Bedre konvertering',
+              ]}
+              mainClassName="inline-flex overflow-hidden relative rounded-xl bg-primary px-[0.35em] py-[0.08em] text-white text-2xl md:text-3xl lg:text-4xl font-heading font-semibold"
+              rotationInterval={2500}
+              splitBy="characters"
+              staggerDuration={0.025}
+              staggerFrom="first"
+              layoutTransition={{ type: 'spring', damping: 30, stiffness: 200 }}
+            />
           </motion.div>
+
 
         </div>
       </Container>

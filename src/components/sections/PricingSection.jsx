@@ -8,16 +8,17 @@ const packages = [
   {
     id: 'basis',
     name: 'Basis',
-    oneTime: '3 000',
-    monthly: '500',
-    badge: 'Lav terskel',
-    description: 'Kom raskt i gang med en side som samler henvendelser.',
+    oneTime: '5 000',
+    monthly: '200',
+    monthlyLabel: 'hosting av domene',
+    badge: 'Bli synlig',
+    description: 'En enkel nettside som gjør deg synlig på nett.',
     features: [
-      '1 side',
-      'Mobiltilpasset og rask',
+      'Statisk nettside',
+      'Oppsett og lansering',
+      'Grunnleggende innhold',
       'Kontaktskjema',
-      'Blir funnet i søk (grunnpakke)',
-      '1 revisjonsrunde'
+      'Grunnleggende synlighet'
     ],
     cta: 'Velg Basis',
     highlighted: false
@@ -28,33 +29,34 @@ const packages = [
     oneTime: '8 000',
     monthly: '700',
     badge: 'Mest populær',
-    description: 'For lokale bedrifter som vil bli valgt oftere i sitt område.',
+    description: 'En nettside som jobber for deg over tid.',
     features: [
-      'Opptil 5 sider',
-      'Synlig når folk søker lokalt',
-      'Vi setter opp firmaprofilen så du vises i kartet',
-      '2 revisjonsrunder',
-      'Prioritert support'
+      'Vedlikehold',
+      'Løpende forbedringer',
+      'Hjelp til å få salg',
+      'Oppfølging',
+      'Prioritert hjelp'
     ],
     cta: 'Velg Vekst',
     highlighted: true
   },
   {
-    id: 'totalt',
-    name: 'Totalt',
+    id: 'premium',
+    name: 'Premium',
     oneTime: '15 000',
     monthly: '1 000',
-    badge: 'Premium',
-    description: 'Maksimal synlighet og flere henvendelser med løpende forbedring.',
+    monthlyLabel: 'drift og utvikling',
+    badge: 'Best valg',
+    description: 'Vi tar ansvar for at nettsiden din skaper vekst.',
     features: [
-      '8–12 sider',
-      'Hjelp med tekst som selger',
-      'Oppsett som gjør det lett å ta kontakt',
-      'Vi måler hvor mange som ringer og sender skjema',
-      '4 revisjoner',
-      'Kvartalsvis forbedring'
+      'Innholdsgenerering',
+      'Månedlig innsikt og forbedringsforslag',
+      'Google Ads for salg',
+      'AI-integrasjoner',
+      'Mer synlighet',
+      'Flere salg'
     ],
-    cta: 'Velg Totalt',
+    cta: 'Velg Premium',
     highlighted: false
   }
 ]
@@ -114,7 +116,7 @@ export default function PricingSection() {
                     <span className="text-sm text-text-muted">kr engangs</span>
                   </div>
                   <p className="text-sm text-text-muted mt-1.5">
-                    + {pkg.monthly} kr/mnd drift og vedlikehold
+                    + {pkg.monthly} kr/mnd {pkg.monthlyLabel || 'drift og vedlikehold'}
                   </p>
                 </div>
 

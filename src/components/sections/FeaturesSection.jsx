@@ -8,22 +8,18 @@ const features = [
   {
     icon: MessageSquare,
     title: 'Flere henvendelser',
-    description: 'Tydelig tilbud og kontaktknapper som gjør det enkelt å ta kontakt.'
   },
   {
     icon: Search,
     title: 'Synlig når folk søker',
-    description: 'Vi setter opp siden så du dukker opp når kunder søker etter bransjen din.'
   },
   {
     icon: Zap,
     title: 'Rask mobilside',
-    description: 'Kort innlastingstid så folk blir værende og tar action.'
   },
   {
     icon: Target,
     title: 'Flere ja og bedre pris',
-    description: 'Struktur og tekst som gjør at flere tar kontakt og tåler høyere pris.'
   }
 ]
 
@@ -53,12 +49,9 @@ export default function FeaturesSection() {
                   <feature.icon size={22} className="text-white relative z-10" strokeWidth={1.5} />
                 </div>
 
-                <h3 className="text-base md:text-lg font-heading font-semibold text-text mb-2">
+                <h3 className="text-base md:text-lg font-heading font-semibold text-text">
                   {feature.title}
                 </h3>
-                <p className="text-text-muted text-sm leading-relaxed flex-1">
-                  {feature.description}
-                </p>
               </motion.div>
             </ScrollReveal>
           ))}

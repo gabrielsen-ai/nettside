@@ -31,12 +31,6 @@ const pakkeOptions = [
   { id: 'totalt', name: 'Totalt', oneTime: '15 000 kr', price: '1 000 kr/mnd' },
 ]
 
-const sidebarSteps = [
-  { num: '01', text: 'Vi leser gjennom behovet ditt samme dag.' },
-  { num: '02', text: 'Du får et konkret forslag og pris.' },
-  { num: '03', text: 'Vi lager første utkast på kort tid.' },
-]
-
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     bedriftsnavn: '',
@@ -125,8 +119,8 @@ export default function ContactSection() {
           Få gratis vurdering
         </SectionHeading>
 
-        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-          <ScrollReveal variant="fadeUp" className="lg:col-span-2">
+        <div className="max-w-3xl mx-auto">
+          <ScrollReveal variant="fadeUp">
             <div ref={formCardRef} className="card-elevated rounded-2xl overflow-hidden">
               <AnimatePresence mode="wait">
                 {isSubmitted ? (
@@ -387,33 +381,6 @@ export default function ContactSection() {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal variant="fadeUp" delay={0.1}>
-            <div className="card-elevated rounded-2xl p-6 md:p-8 h-full flex flex-col">
-              <p className="text-xs uppercase tracking-widest text-text-muted/60 font-medium">
-                Hva skjer etterpå?
-              </p>
-
-              <ol className="mt-6 space-y-5 flex-1">
-                {sidebarSteps.map((step) => (
-                  <li key={step.num} className="flex gap-3.5 items-start">
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-bg-accent text-primary text-xs font-heading font-bold flex-shrink-0">
-                      {step.num}
-                    </span>
-                    <span className="text-sm text-text leading-relaxed pt-1.5">
-                      {step.text}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="mt-8 p-4 rounded-xl bg-primary/[0.06] border border-primary/10">
-                <p className="text-primary text-sm font-semibold text-center">
-                  Betal først når du godkjenner utkastet.
-                </p>
-              </div>
             </div>
           </ScrollReveal>
         </div>
