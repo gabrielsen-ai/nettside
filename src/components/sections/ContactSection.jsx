@@ -6,6 +6,7 @@ import SectionHeading from '../ui/SectionHeading'
 import ScrollReveal from '../animations/ScrollReveal'
 import Stepper, { Step } from '../ui/Stepper'
 import { supabase } from '../../lib/supabase'
+import { packages } from '../../data/pricing'
 
 const inputClasses = `
   w-full px-4 py-3.5 rounded-xl border border-border-light bg-bg-subtle
@@ -14,22 +15,24 @@ const inputClasses = `
   outline-none transition-all duration-300
 `.trim()
 
-function FormField({ label, children }) {
+function FormField({ label, required, children }) {
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium text-text">
         {label}
+        {required && <span className="text-primary ml-1">*</span>}
       </label>
       {children}
     </div>
   )
 }
 
-const pakkeOptions = [
-  { id: 'basis', name: 'Basis', oneTime: '3 000 kr', price: '500 kr/mnd' },
-  { id: 'vekst', name: 'Vekst', oneTime: '8 000 kr', price: '700 kr/mnd' },
-  { id: 'totalt', name: 'Totalt', oneTime: '15 000 kr', price: '1 000 kr/mnd' },
-]
+const pakkeOptions = packages.map(pkg => ({
+  id: pkg.id,
+  name: pkg.name,
+  oneTime: `${pkg.oneTime} kr`,
+  price: `${pkg.monthly} kr/mnd`
+}))
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -90,7 +93,7 @@ export default function ContactSection() {
       // Fire-and-forget: send e-postvarsling via Edge Function
       supabase.functions.invoke('send-notification', {
         body: formData,
-      }).catch(() => {})
+      }).catch(() => { })
 
       setFormData({
         bedriftsnavn: '',
@@ -243,14 +246,15 @@ export default function ContactSection() {
                           </p>
                         </div>
                         <div className="space-y-4">
-                          <FormField label="Bedriftsnavn">
+                          <FormField label="Bedriftsnavn" required>
                             <input
                               type="text"
                               value={formData.bedriftsnavn}
                               onChange={(e) => handleChange('bedriftsnavn', e.target.value)}
                               onKeyDown={(e) => handleInputKeyDown(e)}
                               className={inputClasses}
-                              placeholder="F.eks. Hansen Rørlegger AS"
+                              placeholder="Hansen Rørlegger AS"
+                              required
                             />
                           </FormField>
                         </div>
@@ -276,11 +280,11 @@ export default function ContactSection() {
                               onChange={(e) => handleChange('hvorfor', e.target.value)}
                               className={`${inputClasses} resize-none`}
                               rows={4}
-                              placeholder="F.eks. vil ha flere kunder, trenger moderne design, bli synlig på Google..."
+                              placeholder="Vil ha flere kunder, trenger moderne design, bli synlig på Google..."
                             />
                           </FormField>
 
-                          <FormField label="Hvilken pakke er du interessert i?">
+                          <FormField label="Hvilken pakke er du interessert i?" required>
                             <div className="grid grid-cols-3 gap-3">
                               {pakkeOptions.map((option) => {
                                 const isSelected = formData.pakke === option.id
@@ -291,11 +295,10 @@ export default function ContactSection() {
                                     onClick={() =>
                                       handleChange('pakke', isSelected ? '' : option.id)
                                     }
-                                    className={`relative flex flex-col items-center gap-1 rounded-xl border px-3 py-3.5 text-center transition-all duration-200 cursor-pointer ${
-                                      isSelected
-                                        ? 'border-primary bg-primary/[0.06] ring-2 ring-primary/20'
-                                        : 'border-border-light bg-bg-subtle hover:border-primary/30 hover:bg-white'
-                                    }`}
+                                    className={`relative flex flex-col items-center gap-1 rounded-xl border px-3 py-3.5 text-center transition-all duration-200 cursor-pointer ${isSelected
+                                      ? 'border-primary bg-primary/[0.06] ring-2 ring-primary/20'
+                                      : 'border-border-light bg-bg-subtle hover:border-primary/30 hover:bg-white'
+                                      }`}
                                   >
                                     {isSelected && (
                                       <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-primary flex items-center justify-center">
@@ -333,7 +336,7 @@ export default function ContactSection() {
                           </p>
                         </div>
                         <div className="space-y-4">
-                          <FormField label="Navn">
+                          <FormField label="Navn" required>
                             <input
                               type="text"
                               value={formData.navn}
@@ -341,9 +344,10 @@ export default function ContactSection() {
                               onKeyDown={(e) => handleInputKeyDown(e, telefonRef)}
                               className={inputClasses}
                               placeholder="Ditt fulle navn"
+                              required
                             />
                           </FormField>
-                          <FormField label="Telefon">
+                          <FormField label="Telefon" required>
                             <input
                               ref={telefonRef}
                               type="tel"
@@ -352,9 +356,10 @@ export default function ContactSection() {
                               onKeyDown={(e) => handleInputKeyDown(e, epostRef)}
                               className={inputClasses}
                               placeholder="+47 XXX XX XXX"
+                              required
                             />
                           </FormField>
-                          <FormField label="E-post">
+                          <FormField label="E-post" required>
                             <input
                               ref={epostRef}
                               type="email"
@@ -363,6 +368,7 @@ export default function ContactSection() {
                               onKeyDown={(e) => handleInputKeyDown(e)}
                               className={inputClasses}
                               placeholder="din@epost.no"
+                              required
                             />
                           </FormField>
                         </div>

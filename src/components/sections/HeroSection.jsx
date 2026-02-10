@@ -21,12 +21,15 @@ export default function HeroSection() {
           className="max-w-4xl mx-auto text-center"
           style={{ transform: `translateY(${textY}px) translateZ(0)` }}
         >
-          <AnimatedText
-            text="Gabrielsen AI"
-            as="h1"
-            className="text-hero font-heading font-bold text-text"
-            delay={0.2}
-          />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: easeOutExpo }}
+          >
+            <h1 className="text-hero font-heading font-extrabold gradient-text">
+              Gabrielsen AI
+            </h1>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -41,7 +44,7 @@ export default function HeroSection() {
                 'Rask mobilside',
                 'Bedre konvertering',
               ]}
-              mainClassName="inline-flex overflow-hidden relative rounded-xl bg-primary px-[0.35em] py-[0.08em] text-white text-2xl md:text-3xl lg:text-4xl font-heading font-semibold"
+              mainClassName="inline-flex overflow-hidden relative rounded-xl bg-primary px-[0.45em] py-[0.2em] text-white text-3xl md:text-4xl lg:text-5xl font-heading font-semibold"
               rotationInterval={2500}
               splitBy="characters"
               staggerDuration={0.025}

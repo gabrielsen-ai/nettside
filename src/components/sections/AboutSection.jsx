@@ -26,7 +26,6 @@ export default function AboutSection() {
       <Container className="relative z-10">
         <SectionHeading
           align="center"
-          subtitle="Et lite team som leverer raskt og personlig."
         >
           Hvem er vi?
         </SectionHeading>
@@ -34,9 +33,7 @@ export default function AboutSection() {
         <div className="max-w-3xl mx-auto">
           <ScrollReveal variant="blurUp">
             <p className="text-body-lg text-text-muted text-center mb-12 md:mb-16">
-              Gabrielsen AI lager profesjonelle nettsider for lokale bedrifter som
-              har gode anmeldelser, men mangler en nettside. Vi er et lite team fra
-              Asker og Bærum som jobber raskt og personlig.
+              Vi lager profesjonelle nettsider for lokale bedrifter som har gode anmeldelser, men mangler en nettside. Gabrielsen AI er et lite team fra Asker og Bærum som jobber raskt og personlig.
             </p>
           </ScrollReveal>
         </div>

@@ -4,62 +4,7 @@ import Container from '../layout/Container'
 import SectionHeading from '../ui/SectionHeading'
 import ScrollReveal from '../animations/ScrollReveal'
 
-const packages = [
-  {
-    id: 'basis',
-    name: 'Basis',
-    oneTime: '5 000',
-    monthly: '200',
-    monthlyLabel: 'hosting av domene',
-    badge: 'Bli synlig',
-    description: 'En enkel nettside som gjør deg synlig på nett.',
-    features: [
-      'Statisk nettside',
-      'Oppsett og lansering',
-      'Grunnleggende innhold',
-      'Kontaktskjema',
-      'Grunnleggende synlighet'
-    ],
-    cta: 'Velg Basis',
-    highlighted: false
-  },
-  {
-    id: 'vekst',
-    name: 'Vekst',
-    oneTime: '8 000',
-    monthly: '700',
-    badge: 'Mest populær',
-    description: 'En nettside som jobber for deg over tid.',
-    features: [
-      'Vedlikehold',
-      'Løpende forbedringer',
-      'Hjelp til å få salg',
-      'Oppfølging',
-      'Prioritert hjelp'
-    ],
-    cta: 'Velg Vekst',
-    highlighted: true
-  },
-  {
-    id: 'premium',
-    name: 'Premium',
-    oneTime: '15 000',
-    monthly: '1 000',
-    monthlyLabel: 'drift og utvikling',
-    badge: 'Best valg',
-    description: 'Vi tar ansvar for at nettsiden din skaper vekst.',
-    features: [
-      'Innholdsgenerering',
-      'Månedlig innsikt og forbedringsforslag',
-      'Google Ads for salg',
-      'AI-integrasjoner',
-      'Mer synlighet',
-      'Flere salg'
-    ],
-    cta: 'Velg Premium',
-    highlighted: false
-  }
-]
+import { packages } from '../../data/pricing'
 
 export default function PricingSection() {
   return (
@@ -68,9 +13,8 @@ export default function PricingSection() {
       <Container className="relative z-10">
         <SectionHeading
           align="center"
-          subtitle="Tre nivåer med tydelig verdi og fast pris."
         >
-          Priser som gir mening
+          Pris etter ambisjon
         </SectionHeading>
 
         {/* Pricing Cards */}
@@ -80,11 +24,10 @@ export default function PricingSection() {
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className={`relative rounded-2xl p-6 md:p-8 h-full flex flex-col transition-shadow duration-500 ${
-                  pkg.highlighted
-                    ? 'bg-white border border-primary/20 shadow-[0_0_0_1px_rgba(37,99,235,0.08),0_4px_32px_rgba(37,99,235,0.1),0_1px_4px_rgba(15,23,42,0.04)]'
-                    : 'bg-white border border-border-light shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)]'
-                }`}
+                className={`relative rounded-2xl p-6 md:p-8 h-full flex flex-col transition-shadow duration-500 ${pkg.highlighted
+                  ? 'bg-white border border-primary/20 shadow-[0_0_0_1px_rgba(37,99,235,0.08),0_4px_32px_rgba(37,99,235,0.1),0_1px_4px_rgba(15,23,42,0.04)]'
+                  : 'bg-white border border-border-light shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)]'
+                  }`}
               >
                 {/* Highlighted gradient top border */}
                 {pkg.highlighted && (
@@ -93,11 +36,10 @@ export default function PricingSection() {
 
                 {/* Badge */}
                 <span
-                  className={`inline-block self-start px-3 py-1 rounded-full text-xs font-semibold mb-6 ${
-                    pkg.highlighted
-                      ? 'bg-primary text-white'
-                      : 'bg-bg-accent text-primary'
-                  }`}
+                  className={`inline-block self-start px-3 py-1 rounded-full text-xs font-semibold mb-6 ${pkg.highlighted
+                    ? 'bg-primary text-white'
+                    : 'bg-bg-accent text-primary'
+                    }`}
                 >
                   {pkg.badge}
                 </span>
@@ -143,11 +85,10 @@ export default function PricingSection() {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   href="#kontakt"
-                  className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 inline-flex items-center justify-center gap-2 ${
-                    pkg.highlighted
-                      ? 'bg-primary text-white hover:bg-primary-dark shadow-sm hover:shadow-md'
-                      : 'bg-bg-subtle text-text hover:bg-primary hover:text-white border border-border-light hover:border-primary'
-                  }`}
+                  className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 inline-flex items-center justify-center gap-2 ${pkg.highlighted
+                    ? 'bg-primary text-white hover:bg-primary-dark shadow-sm hover:shadow-md'
+                    : 'bg-bg-subtle text-text hover:bg-primary hover:text-white border border-border-light hover:border-primary'
+                    }`}
                 >
                   {pkg.cta}
                   <ArrowRight size={15} />

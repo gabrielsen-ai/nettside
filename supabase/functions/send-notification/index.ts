@@ -14,7 +14,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { bedriftsnavn, hvorfor, navn, telefon, epost } = await req.json()
+    const { bedriftsnavn, hvorfor, pakke, navn, telefon, epost } = await req.json()
 
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -31,9 +31,10 @@ Deno.serve(async (req) => {
           <table style="border-collapse:collapse;width:100%;max-width:500px;">
             <tr><td style="padding:8px;font-weight:bold;">Bedrift</td><td style="padding:8px;">${bedriftsnavn}</td></tr>
             <tr style="background:#f9f9f9;"><td style="padding:8px;font-weight:bold;">Hvorfor</td><td style="padding:8px;">${hvorfor}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;">Navn</td><td style="padding:8px;">${navn}</td></tr>
-            <tr style="background:#f9f9f9;"><td style="padding:8px;font-weight:bold;">Telefon</td><td style="padding:8px;">${telefon}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;">E-post</td><td style="padding:8px;">${epost}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;">Pakke</td><td style="padding:8px;">${pakke || 'Ikke valgt'}</td></tr>
+            <tr style="background:#f9f9f9;"><td style="padding:8px;font-weight:bold;">Navn</td><td style="padding:8px;">${navn}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;">Telefon</td><td style="padding:8px;">${telefon}</td></tr>
+            <tr style="background:#f9f9f9;"><td style="padding:8px;font-weight:bold;">E-post</td><td style="padding:8px;">${epost}</td></tr>
           </table>
         `,
       }),

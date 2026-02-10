@@ -21,7 +21,7 @@ export default function SectionHeading({
   return (
     <div className={`mb-12 md:mb-16 lg:mb-20 ${alignClasses[align]} ${className}`}>
       <ScrollReveal variant="blurUp">
-        <h2 className="text-section font-heading font-bold text-text tracking-tight">
+        <h2 className="text-hero font-heading font-extrabold gradient-text">
           {children}
         </h2>
       </ScrollReveal>
