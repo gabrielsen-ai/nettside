@@ -8,7 +8,9 @@ import { packages } from '../../data/pricing'
 
 export default function PricingSection() {
   return (
-    <section id="priser" className="py-24 md:py-32 lg:py-40 relative overflow-hidden">
+    <section id="priser" className="py-20 md:py-24 lg:py-32 relative overflow-hidden">
+      {/* Soft gradient backdrop for glass effect */}
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-primary/5 pointer-events-none" aria-hidden />
 
       <Container className="relative z-10">
         <SectionHeading
@@ -24,9 +26,9 @@ export default function PricingSection() {
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className={`relative rounded-2xl p-6 md:p-8 h-full flex flex-col transition-shadow duration-500 ${pkg.highlighted
-                  ? 'bg-white border border-primary/20 shadow-[0_0_0_1px_rgba(37,99,235,0.08),0_4px_32px_rgba(37,99,235,0.1),0_1px_4px_rgba(15,23,42,0.04)]'
-                  : 'bg-white border border-border-light shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)]'
+                className={`relative rounded-2xl p-6 md:p-8 h-full flex flex-col transition-all duration-500 backdrop-blur-xl backdrop-saturate-150 ${pkg.highlighted
+                  ? 'bg-white/70 border border-white/40 shadow-[0_0_0_1px_rgba(255,255,255,0.5),0_8px_32px_rgba(37,99,235,0.15),0_2px_8px_rgba(15,23,42,0.04)]'
+                  : 'bg-white/60 border border-white/30 shadow-[0_1px_2px_rgba(255,255,255,0.4),0_4px_24px_rgba(15,23,42,0.06)]'
                   }`}
               >
                 {/* Highlighted gradient top border */}

@@ -21,7 +21,7 @@ const team = [
 
 export default function AboutSection() {
   return (
-    <section id="om" className="py-24 md:py-32 lg:py-40 relative overflow-hidden">
+    <section id="om" className="py-20 md:py-24 lg:py-32 relative overflow-hidden">
 
       <Container className="relative z-10">
         <SectionHeading

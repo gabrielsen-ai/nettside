@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import Container from '../layout/Container'
-import AnimatedText from '../ui/AnimatedText'
 import RotatingText from '../animations/RotatingText'
 import { easeOutExpo, interpolate } from '../../utils/animations'
 import useScrollProgress from '../../hooks/useScrollProgress'
@@ -13,7 +12,7 @@ export default function HeroSection() {
   return (
     <section
       ref={ref}
-      className="relative min-h-screen flex items-center justify-center"
+      className="relative min-h-screen flex flex-col items-center justify-center"
     >
       {/* Main content */}
       <Container className="relative z-10 pt-28 pb-20 md:pt-32 md:pb-24">
@@ -52,11 +51,8 @@ export default function HeroSection() {
               layoutTransition={{ type: 'spring', damping: 30, stiffness: 200 }}
             />
           </motion.div>
-
-
         </div>
       </Container>
-
     </section>
   )
 }

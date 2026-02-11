@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle, Building2, HelpCircle, User, Loader2, Check } from 'lucide-react'
 import Container from '../layout/Container'
 import SectionHeading from '../ui/SectionHeading'
+import LogoSection from './LogoSection'
 import ScrollReveal from '../animations/ScrollReveal'
 import Stepper, { Step } from '../ui/Stepper'
 import { supabase } from '../../lib/supabase'
@@ -113,11 +114,11 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="kontakt" className="py-24 md:py-32 lg:py-40 relative overflow-hidden">
+    <section id="kontakt" className="py-20 md:py-24 lg:py-32 relative overflow-hidden">
       <Container>
         <SectionHeading
           align="center"
-          subtitle="Svar på noen få spørsmål – få svar innen 24 timer."
+          subtitle="Fortell, så ringer vi deg på et døgn."
         >
           Få gratis vurdering
         </SectionHeading>
@@ -390,6 +391,8 @@ export default function ContactSection() {
             </div>
           </ScrollReveal>
         </div>
+
+        <LogoSection />
       </Container>
     </section>
   )
