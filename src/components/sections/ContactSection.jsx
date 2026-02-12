@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle, Building2, HelpCircle, User, Loader2, Check } from 'lucide-react'
 import Container from '../layout/Container'
 import SectionHeading from '../ui/SectionHeading'
-import LogoSection from './LogoSection'
 import ScrollReveal from '../animations/ScrollReveal'
 import Stepper, { Step } from '../ui/Stepper'
 import { supabase } from '../../lib/supabase'
@@ -391,8 +390,6 @@ export default function ContactSection() {
             </div>
           </ScrollReveal>
         </div>
-
-        <LogoSection />
       </Container>
     </section>
   )

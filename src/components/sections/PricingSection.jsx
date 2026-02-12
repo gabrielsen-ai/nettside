@@ -9,9 +9,6 @@ import { packages } from '../../data/pricing'
 export default function PricingSection() {
   return (
     <section id="priser" className="py-20 md:py-24 lg:py-32 relative overflow-hidden">
-      {/* Soft gradient backdrop for glass effect */}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-primary/5 pointer-events-none" aria-hidden />
-
       <Container className="relative z-10">
         <SectionHeading
           align="center"

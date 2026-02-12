@@ -1,0 +1,72 @@
+.star-border-container {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.star-border-container::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--star-angle, 0deg),
+    transparent 0%,
+    var(--star-color, rgba(37, 99, 235, 0.6)) 10%,
+    transparent 20%,
+    transparent 100%
+  );
+  animation: star-border-rotate 4s linear infinite;
+  z-index: 0;
+}
+
+.star-border-container::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: calc(1rem - 2px);
+  background: inherit;
+  z-index: 1;
+}
+
+.star-border-content {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes star-border-rotate {
+  from {
+    --star-angle: 0deg;
+  }
+  to {
+    --star-angle: 360deg;
+  }
+}
+
+@supports not (animation: star-border-rotate 1s) {
+  .star-border-container::before {
+    animation: star-border-rotate-fallback 4s linear infinite;
+  }
+}
+
+@keyframes star-border-rotate-fallback {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@property --star-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-border-container::before {
+    animation: none;
+    background: var(--star-color, rgba(37, 99, 235, 0.3));
+  }
+}
